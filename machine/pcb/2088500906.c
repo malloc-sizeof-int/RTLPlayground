@@ -16,6 +16,9 @@ __code const struct machine machine = {
 	// polarity bit makes the SerDes LINK_OK sticky high).
 	.sds_flags[0] = SDS_SKIP_N_POLARITY,
 	.sds_settings[1].usage = SDS_SFP,
+	// The N-series 64B/66B RX swap is wrong on SDS1 too: the working
+	// reference board (PB-2132 / RTL8373N) has this lane's polarity at 0.
+	.sds_flags[1] = SDS_SKIP_N_POLARITY,
 	.sds_settings[1].sds_settings_t.sfp = {
 		.pin_detect = GPIO37,
 		.pin_los = GPIO_NA,
